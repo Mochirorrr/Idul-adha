@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Idul Adha 1447 H</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+  <script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --emerald: #065F46;
+      --emerald-light: #34D399;
+      --emerald-dark: #064E3B;
+      --gold: #D4A843;
+      --gold-light: #E8C96A;
+      --gold-pale: #F5E6C4;
+      --cream: #FDF8EF;
+      --cream-dark: #F5EDE0;
+      --warm-white: #FFFDF9;
+      --text-dark: #1C1917;
+      --text-muted: #78716C;
+      --text-light: #A8A29E;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--cream);
+      color: var(--text-dark);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ===== LOADER ===== */
+    .loader {
+      position: fixed; inset: 0; z-index: 9999;
+      background: var(--emerald-dark);
+      display: flex; align-items: center; justify-content: center; flex-direction: column;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+    .loader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    .loader-arabic {
+      font-family: 'Amiri', serif;
+      font-size: clamp(2rem, 6vw, 4rem);
+      color: var(--gold);
+      opacity: 0;
+      animation: loaderFade 1.5s ease forwards;
+    }
+    .loader-bar {
+      width: 120px; height: 2px; background: rgba(255,255,255,0.15);
+      margin-top: 1.5rem; border-radius: 2px; overflow: hidden;
+    }
+    .loader-bar-inner {
+      width: 0%; height: 100%; background: var(--gold);
+      animation: loaderBar 1.8s ease forwards 0.3s;
+    }
+    @keyframes loaderFade { to { opacity: 1; } }
+    @keyframes loaderBar { to { width: 100%; } }
+
+    /* ===== CANVAS PARTIKEL ===== */
+    #particles-canvas {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    }
+
+    /* ===== SECTION UMUM ===== */
+    section { position: relative; z-index: 1; }
+
+    .container { max-width: 900px; margin: 0 auto; padding: 0 1.5rem; }
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      text-align: center; position: relative; overflow: hidden;
+      background: linear-gradient(160deg, var(--emerald-dark) 0%, #0A3D2E 40%, #0D4A38 70%, var(--emerald-dark) 100%);
+    }
+    .hero::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 50% 30%, rgba(212,168,67,0.08) 0%, transparent 60%);
+    }
+    .hero::after {
+      content: ''; position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23D4A843' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .hero-content { position: relative; z-index: 2; padding: 2rem 1rem; }
+
+    .hero-ornament {
+      display: inline-block; margin-bottom: 2rem;
+      opacity: 0; transform: scale(0.5) rotate(-10deg);
+    }
+    .hero-ornament.visible {
+      animation: ornamentPop 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+    @keyframes ornamentPop { to { opacity: 1; transform: scale(1) rotate(0deg); } }
+
+    .hero-arabic {
+      font-family: 'Amiri', serif;
+      font-size: clamp(2.5rem, 8vw, 5rem);
+      color: var(--gold);
+      line-height: 1.3;
+      margin-bottom: 0.5rem;
+      opacity: 0; transform: translateY(30px);
+    }
+    .hero-arabic.visible {
+      animation: slideUp 1s ease forwards 0.4s;
+    }
+
+    .hero-transliteration {
+      font-family: 'Newsreader', serif;
+      font-style: italic;
+      font-size: clamp(0.875rem, 2vw, 1.1rem);
+      color: rgba(212,168,67,0.6);
+      letter-spacing: 0.05em;
+      margin-bottom: 2.5rem;
+      opacity: 0; transform: translateY(20px);
+    }
+    .hero-transliteration.visible {
+      animation: slideUp 1s ease forwards 0.7s;
+    }
+
+    .hero-year {
+      display: inline-flex; align-items: center; gap: 1rem;
+      padding: 0.6rem 2rem;
+      border: 1px solid rgba(212,168,67,0.25);
+      border-radius: 100px;
+      color: var(--gold-pale);
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      opacity: 0; transform: translateY(20px);
+    }
+    .hero-year.visible {
+      animation: slideUp 1s ease forwards 1s;
+    }
+    .hero-year span.line {
+      width: 24px; height: 1px; background: rgba(212,168,67,0.3);
+    }
+
+    .hero-title {
+      font-size: clamp(2rem, 6vw, 3.5rem);
+      font-weight: 300;
+      color: var(--warm-white);
+      margin-top: 2.5rem;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      opacity: 0; transform: translateY(30px);
+    }
+    .hero-title.visible {
+      animation: slideUp 1s ease forwards 1.2s;
+    }
+    .hero-title strong {
+      font-weight: 600;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--gold-pale));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      font-size: clamp(0.95rem, 2vw, 1.125rem);
+      color: rgba(255,255,255,0.5);
+      margin-top: 1.25rem;
+      font-weight: 300;
+      line-height: 1.7;
+      max-width: 480px; margin-left: auto; margin-right: auto;
+      opacity: 0; transform: translateY(20px);
+    }
+    .hero-sub.visible {
+      animation: slideUp 1s ease forwards 1.5s;
+    }
+
+    .scroll-hint {
+      position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+      opacity: 0;
+      animation: fadeIn 1s ease forwards 2.2s;
+    }
+    .scroll-hint span {
+      font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase;
+      color: rgba(255,255,255,0.3);
+    }
+    .scroll-mouse {
+      width: 22px; height: 34px; border: 1.5px solid rgba(255,255,255,0.2);
+      border-radius: 12px; position: relative;
+    }
+    .scroll-mouse::after {
+      content: ''; position: absolute; top: 6px; left: 50%; transform: translateX(-50%);
+      width: 3px; height: 6px; background: var(--gold); border-radius: 3px;
+      animation: scrollDot 1.8s ease infinite;
+    }
+    @keyframes scrollDot {
+      0% { opacity: 1; transform: translateX(-50%) translateY(0); }
+      100% { opacity: 0; transform: translateX(-50%) translateY(12px); }
+    }
+
+    @keyframes slideUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+
+    /* ===== AYAT SECTION ===== */
+    .ayat-section {
+      padding: 6rem 0;
+      background: var(--warm-white);
+      position: relative;
+    }
+    .ayat-section::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold-pale), transparent);
+    }
+
+    .ayat-card {
+      text-align: center; padding: 3rem 2rem;
+      position: relative;
+      opacity: 0; transform: translateY(40px);
+      transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .ayat-card.visible { opacity: 1; transform: translateY(0); }
+
+    .ayat-card .quote-mark {
+      font-family: 'Amiri', serif;
+      font-size: 4rem; color: var(--gold); line-height: 1;
+      opacity: 0.3;
+    }
+
+    .ayat-arabic {
+      font-family: 'Amiri', serif;
+      font-size: clamp(1.5rem, 4vw, 2.2rem);
+      color: var(--emerald-dark);
+      line-height: 2;
+      margin: 1rem 0 1.5rem;
+      direction: rtl;
+    }
+
+    .ayat-translation {
+      font-family: 'Newsreader', serif;
+      font-style: italic;
+      font-size: clamp(0.95rem, 2vw, 1.1rem);
+      color: var(--text-muted);
+      line-height: 1.8;
+      max-width: 600px; margin: 0 auto;
+    }
+
+    .ayat-ref {
+      display: inline-block; margin-top: 1.5rem;
+      font-size: 0.75rem; font-weight: 500;
+      color: var(--gold); letter-spacing: 0.1em;
+      padding: 0.4rem 1.2rem;
+      border: 1px solid rgba(212,168,67,0.2);
+      border-radius: 100px;
+    }
+
+    /* ===== MAKNA SECTION ===== */
+    .makna-section {
+      padding: 6rem 0;
+      background: var(--cream);
+      position: relative;
+    }
+
+    .section-label {
+      display: inline-flex; align-items: center; gap: 0.75rem;
+      font-size: 0.7rem; font-weight: 600; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--gold);
+      margin-bottom: 1.5rem;
+      opacity: 0; transform: translateY(20px);
+      transition: all 0.7s ease;
+    }
+    .section-label.visible { opacity: 1; transform: translateY(0); }
+    .section-label .dot {
+      width: 6px; height: 6px; background: var(--gold); border-radius: 50%;
+    }
+
+    .section-title {
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      font-weight: 400; line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: var(--text-dark);
+      margin-bottom: 1rem;
+      opacity: 0; transform: translateY(20px);
+      transition: all 0.7s ease 0.1s;
+    }
+    .section-title.visible { opacity: 1; transform: translateY(0); }
+
+    .section-desc {
+      font-size: 1rem; color: var(--text-muted); line-height: 1.8;
+      max-width: 560px;
+      opacity: 0; transform: translateY(20px);
+      transition: all 0.7s ease 0.2s;
+    }
+    .section-desc.visible { opacity: 1; transform: translateY(0); }
+
+    .makna-grid {
+      display: grid; grid-template-columns: 1fr; gap: 1.25rem;
+      margin-top: 3rem;
+    }
+    @media (min-width: 640px) {
+      .makna-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .makna-card {
+      background: var(--warm-white);
+      border: 1px solid rgba(212,168,67,0.1);
+      border-radius: 1.25rem;
+      padding: 2rem;
+      position: relative; overflow: hidden;
+      opacity: 0; transform: translateY(30px);
+      transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .makna-card.visible { opacity: 1; transform: translateY(0); }
+    .makna-card:nth-child(2) { transition-delay: 0.1s; }
+    .makna-card:nth-child(3) { transition-delay: 0.2s; }
+    .makna-card:nth-child(4) { transition-delay: 0.3s; }
+
+    .makna-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+      opacity: 0; transition: opacity 0.5s;
+    }
+    .makna-card:hover::before { opacity: 1; }
+
+    .makna-icon {
+      width: 48px; height: 48px;
+      display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, rgba(6,95,70,0.08), rgba(212,168,67,0.08));
+      border-radius: 12px; margin-bottom: 1.25rem;
+      font-size: 1.25rem; color: var(--emerald);
+    }
+
+    .makna-card h3 {
+      font-size: 1.05rem; font-weight: 500; margin-bottom: 0.6rem;
+      color: var(--text-dark);
+    }
+    .makna-card p {
+      font-size: 0.875rem; color: var(--text-muted); line-height: 1.7;
+      font-weight: 300;
+    }
+
+    /* ===== PENGORBANAN SECTION (FULL WIDTH) ===== */
+    .pengorbanan-section {
+      padding: 5rem 0;
+      background: var(--emerald-dark);
+      position: relative; overflow: hidden;
+    }
+    .pengorbanan-section::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 70% 50%, rgba(212,168,67,0.06) 0%, transparent 50%);
+    }
+
+    .pengorbanan-content {
+      display: grid; grid-template-columns: 1fr; gap: 3rem;
+      align-items: center;
+    }
+    @media (min-width: 768px) {
+      .pengorbanan-content { grid-template-columns: 1fr 1fr; gap: 4rem; }
+    }
+
+    .pengorbanan-visual {
+      position: relative; display: flex; align-items: center; justify-content: center;
+      min-height: 300px;
+    }
+
+    .crescent-art {
+      position: relative; width: 200px; height: 200px;
+      opacity: 0; transform: scale(0.8);
+      transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .crescent-art.visible { opacity: 1; transform: scale(1); }
+
+    .crescent-circle {
+      width: 160px; height: 160px; border-radius: 50%;
+      border: 1.5px solid rgba(212,168,67,0.3);
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      animation: crescentSpin 30s linear infinite;
+    }
+    .crescent-circle:nth-child(2) {
+      width: 120px; height: 120px;
+      border-color: rgba(212,168,67,0.2);
+      animation-direction: reverse; animation-duration: 25s;
+    }
+    .crescent-circle:nth-child(3) {
+      width: 80px; height: 80px;
+      border-color: rgba(212,168,67,0.15);
+      animation-duration: 20s;
+    }
+    @keyframes crescentSpin { to { transform: translate(-50%, -50%) rotate(360deg); } }
+
+    .crescent-moon {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      font-size: 3.5rem; color: var(--gold);
+      filter: drop-shadow(0 0 20px rgba(212,168,67,0.3));
+      animation: moonGlow 3s ease infinite;
+    }
+    @keyframes moonGlow {
+      0%, 100% { filter: drop-shadow(0 0 20px rgba(212,168,67,0.3)); }
+      50% { filter: drop-shadow(0 0 30px rgba(212,168,67,0.5)); }
+    }
+
+    .orbit-dot {
+      position: absolute; width: 4px; height: 4px;
+      background: var(--gold); border-radius: 50%;
+      animation: orbitMove 12s linear infinite;
+    }
+    .orbit-dot:nth-child(5) { animation-delay: -3s; }
+    .orbit-dot:nth-child(6) { animation-delay: -6s; }
+    .orbit-dot:nth-child(7) { animation-delay: -9s; }
+    @keyframes orbitMove {
+      0% { transform: rotate(0deg) translateX(95px) rotate(0deg); opacity: 0.8; }
+      50% { opacity: 0.3; }
+      100% { transform: rotate(360deg) translateX(95px) rotate(-360deg); opacity: 0.8; }
+    }
+
+    .pengorbanan-text {
+      opacity: 0; transform: translateX(30px);
+      transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.3s;
+    }
+    .pengorbanan-text.visible { opacity: 1; transform: translateX(0); }
+
+    .pengorbanan-text .section-label { color: var(--gold-light); }
+    .pengorbanan-text .section-title { color: var(--warm-white); }
+    .pengorbanan-text .section-desc { color: rgba(255,255,255,0.5); }
+
+    .pengorbanan-quote {
+      margin-top: 2rem; padding: 1.5rem 1.75rem;
+      border-left: 2px solid var(--gold);
+      background: rgba(255,255,255,0.03);
+      border-radius: 0 0.75rem 0.75rem 0;
+    }
+    .pengorbanan-quote p {
+      font-family: 'Newsreader', serif; font-style: italic;
+      font-size: 0.95rem; color: rgba(255,255,255,0.6);
+      line-height: 1.7;
+    }
+    .pengorbanan-quote cite {
+      display: block; margin-top: 0.75rem;
+      font-family: 'Inter', sans-serif; font-style: normal;
+      font-size: 0.75rem; color: var(--gold); font-weight: 500;
+      letter-spacing: 0.05em;
+    }
+
+    /* ===== UCAPAN SECTION ===== */
+    .ucapan-section {
+      padding: 6rem 0;
+      background: var(--warm-white);
+      position: relative;
+    }
+
+    .ucapan-main {
+      text-align: center;
+      padding: 4rem 2rem;
+      margin-top: 2.5rem;
+      background: linear-gradient(160deg, var(--emerald-dark), #0A3D2E);
+      border-radius: 2rem;
+      position: relative; overflow: hidden;
+      opacity: 0; transform: translateY(40px);
+      transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .ucapan-main.visible { opacity: 1; transform: translateY(0); }
+
+    .ucapan-main::before {
+      content: ''; position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23D4A843' fill-opacity='0.04' fill-rule='evenodd'%3E%3Cpath d='M0 40L40 0H20L0 20M40 40V20L20 40'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .ucapan-main::after {
+      content: ''; position: absolute; top: -50%; right: -30%;
+      width: 300px; height: 300px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(212,168,67,0.08), transparent 70%);
+      pointer-events: none;
+    }
+
+    .ucapan-bismillah {
+      font-family: 'Amiri', serif;
+      font-size: clamp(1.2rem, 3vw, 1.6rem);
+      color: var(--gold); margin-bottom: 1.5rem;
+      opacity: 0.8;
+    }
+
+    .ucapan-heading {
+      font-size: clamp(1.5rem, 4vw, 2.2rem);
+      font-weight: 300; color: var(--warm-white);
+      line-height: 1.4; margin-bottom: 1.5rem;
+      position: relative; z-index: 1;
+    }
+    .ucapan-heading strong {
+      font-weight: 500; color: var(--gold-light);
+    }
+
+    .ucapan-body {
+      font-size: clamp(0.9rem, 2vw, 1rem);
+      color: rgba(255,255,255,0.55);
+      line-height: 1.9; max-width: 520px; margin: 0 auto 2rem;
+      font-weight: 300;
+      position: relative; z-index: 1;
+    }
+
+    .ucapan-divider {
+      display: flex; align-items: center; justify-content: center; gap: 1rem;
+      margin: 2rem 0;
+      position: relative; z-index: 1;
+    }
+    .ucapan-divider .line { width: 40px; height: 1px; background: rgba(212,168,67,0.2); }
+    .ucapan-divider .diamond {
+      width: 6px; height: 6px; background: var(--gold);
+      transform: rotate(45deg); opacity: 0.5;
+    }
+
+    .ucapan-closing {
+      font-family: 'Newsreader', serif; font-style: italic;
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
+      color: rgba(255,255,255,0.7);
+      line-height: 1.7;
+      position: relative; z-index: 1;
+    }
+
+    /* ===== SHARE BUTTONS ===== */
+    .share-section {
+      padding: 0 0 6rem;
+      background: var(--warm-white);
+      text-align: center;
+    }
+
+    .share-text {
+      font-size: 0.8rem; color: var(--text-light);
+      margin-bottom: 1.25rem; font-weight: 400;
+      opacity: 0; transform: translateY(15px);
+      transition: all 0.6s ease;
+    }
+    .share-text.visible { opacity: 1; transform: translateY(0); }
+
+    .share-buttons {
+      display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap;
+      opacity: 0; transform: translateY(15px);
+      transition: all 0.6s ease 0.1s;
+    }
+    .share-buttons.visible { opacity: 1; transform: translateY(0); }
+
+    .share-btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.7rem 1.5rem;
+      border-radius: 100px;
+      font-size: 0.8rem; font-weight: 500;
+      border: 1px solid rgba(0,0,0,0.08);
+      background: var(--cream);
+      color: var(--text-dark);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+    }
+    .share-btn:hover {
+      background: var(--emerald-dark); color: var(--warm-white);
+      border-color: var(--emerald-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(6,78,59,0.2);
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      padding: 2.5rem 0;
+      background: var(--cream-dark);
+      text-align: center;
+      position: relative; z-index: 1;
+    }
+    footer::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(to right, transparent, rgba(212,168,67,0.15), transparent);
+    }
+    .footer-doa {
+      font-family: 'Amiri', serif;
+      font-size: clamp(1rem, 2.5vw, 1.3rem);
+      color: var(--emerald-dark);
+      margin-bottom: 0.75rem;
+    }
+    .footer-note {
+      font-size: 0.7rem; color: var(--text-light);
+      letter-spacing: 0.05em;
+    }
+
+    /* ===== TOAST ===== */
+    .toast {
+      position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%) translateY(20px);
+      background: var(--emerald-dark); color: var(--warm-white);
+      padding: 0.8rem 1.5rem; border-radius: 100px;
+      font-size: 0.8rem; font-weight: 500;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+      opacity: 0; visibility: hidden;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 999;
+      border: 1px solid rgba(212,168,67,0.2);
+    }
+    .toast.show { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 639px) {
+      .makna-grid { grid-template-columns: 1fr; }
+      .ucapan-main { padding: 3rem 1.5rem; border-radius: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LOADER -->
+  <div class="loader" id="loader">
+    <div class="loader-arabic">بِسْمِ اللَّهِ</div>
+    <div class="loader-bar"><div class="loader-bar-inner"></div></div>
+  </div>
+
+  <!-- PARTIKEL -->
+  <canvas id="particles-canvas"></canvas>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-ornament" id="hero-ornament">
+        <svg width="60" height="60" viewBox="0 0 60 60" fill="none">
+          <path d="M30 5L35 20H50L38 29L42 45L30 36L18 45L22 29L10 20H25L30 5Z" stroke="#D4A843" stroke-width="0.8" fill="none" opacity="0.6"/>
+          <circle cx="30" cy="30" r="28" stroke="#D4A843" stroke-width="0.5" fill="none" opacity="0.2"/>
+        </svg>
+      </div>
+      <div class="hero-arabic" id="hero-arabic">اَللّٰهُ أَكْبَرُ اَللّٰهُ أَكْبَرُ</div>
+      <div class="hero-transliteration" id="hero-trans">Allāhu Akbar, Allāhu Akbar</div>
+      <div class="hero-year" id="hero-year">
+        <span class="line"></span>
+        Idul Adha 1447 H
+        <span class="line"></span>
+      </div>
+      <h1 class="hero-title" id="hero-title">Meraih <strong>Kedekatan</strong><br>melalui Pengorbanan</h1>
+      <p class="hero-sub" id="hero-sub">Di hari yang mulia ini, marilah kita refleksikan makna tawakal, keikhlasan, dan cinta yang tertuang dalam setiap ketulusan hati.</p>
+    </div>
+    <div class="scroll-hint">
+      <div class="scroll-mouse"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- AYAT -->
+  <section class="ayat-section">
+    <div class="container">
+      <div class="ayat-card" data-reveal>
+        <div class="quote-mark">"</div>
+        <div class="ayat-arabic">
+          قُلْ إِنَّ صَلَاتِي وَنُسُكِي وَمَحْيَايَ وَمَمَاتِي لِلَّهِ رَبِّ الْعَالَمِينَ
+        </div>
+        <p class="ayat-translation">
+          Katakanlah, "Sesungguhnya shalatku, ibadahku, hidupku dan matiku hanyalah untuk Allah, Tuhan seluruh alam."
+        </p>
+        <span class="ayat-ref">QS. Al-An'am: 162</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAKNA -->
+  <section class="makna-section">
+    <div class="container">
+      <div class="section-label" data-reveal><span class="dot"></span>Refleksi</div>
+      <h2 class="section-title" data-reveal>Apa yang Sebenarnya<br>Kita Kurban?</h2>
+      <p class="section-desc" data-reveal>Di balik penyembelihan hewan qurban, tersimpan pelajaran mendalam tentang bagaimana manusia belajar melepaskan yang dicintai demi kebaikan yang lebih besar.</p>
+
+      <div class="makna-grid">
+        <div class="makna-card" data-reveal>
+          <div class="makna-icon">
+            <span class="iconify" data-icon="lucide:heart-handshake"></span>
+          </div>
+          <h3>Keikhlasan Nabi Ibrahim</h3>
+          <p>Bersedia menyerahkan apa yang paling dicintai bukan karena kekerasan, tapi karena keyakinan bahwa Allah punya rencana yang lebih indah.</p>
+        </div>
+        <div class="makna-card" data-reveal>
+          <div class="makna-icon">
+            <span class="iconify" data-icon="lucide:users"></span>
+          </div>
+          <h3>Kesejahteraan Bersama</h3>
+          <p>Daging qurban dibagi ke tiga: untuk keluarga, kerabat, dan yang membutuhkan. Kesenangan tidak lengkap jika belum dinikmati bersama.</p>
+        </div>
+        <div class="makna-card" data-reveal>
+          <div class="makna-icon">
+            <span class="iconify" data-icon="lucide:sparkles"></span>
+          </div>
+          <h3>Bukan Sekadar Ritual</h3>
+          <p>Allah tidak membutuhkan darah atau daging qurban. Yang Dia inginkan adalah ketakwaan yang tumbuh dari kesadaran, bukan kewajiban.</p>
+        </div>
+        <div class="makna-card" data-reveal>
+          <div class="makna-icon">
+            <span class="iconify" data-icon="lucide:feather"></span>
+          </div>
+          <h3>Melepaskan Ego</h3>
+          <p>Setiap kali kita berbagi dengan tulus, sebagian dari ego kita ikut tersisihkan. Itulah qurban sesungguhnya — yang tak terlihat mata.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PENGORBANAN -->
+  <section class="pengorbanan-section">
+    <div class="container">
+      <div class="pengorbanan-content">
+        <div class="pengorbanan-visual">
+          <div class="crescent-art" id="crescent-art">
+            <div class="crescent-circle"></div>
+            <div class="crescent-circle"></div>
+            <div class="crescent-circle"></div>
+            <div class="crescent-moon">☪</div>
+            <div class="orbit-dot"></div>
+            <div class="orbit-dot"></div>
+            <div class="orbit-dot"></div>
+          </div>
+        </div>
+        <div class="pengorbanan-text" id="pengorbanan-text">
+          <div class="section-label"><span class="dot"></span>Kisah</div>
+          <h2 class="section-title">Mimpi yang<br>Mengubah Segalanya</h2>
+          <p class="section-desc">Nabi Ibrahim bermimpi menyembelih putra tercintanya, Ismail. Bukan mimpi biasa — ini wahyu. Dan reaksi Ismail justru mengejutkan: "Wahai ayahku, lakukanlah apa yang diperintahkan."</p>
+          <div class="pengorbanan-quote">
+            <p>"Maka tatkala keduanya telah berserah diri dan Ibrahim menyerahkan anaknya untuk disembelih, Kami panggillah dia: 'Wahai Ibrahim, sesungguhnya kamu telah membenarkan mimpi itu.'"</p>
+            <cite>— QS. Ash-Shaffat: 103-105</cite>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- UCAPAN -->
+  <section class="ucapan-section">
+    <div class="container">
+      <div class="section-label" data-reveal style="justify-content: center;"><span class="dot"></span>Ucapan</div>
+      <h2 class="section-title" data-reveal style="text-align:center;">Taqabbalallahu Minna<br>wa Minkum</h2>
+      <p class="section-desc" data-reveal style="text-align:center; margin: 0 auto;">Semoga Allah menerima dari kita dan dari kalian semua.</p>
+
+      <div class="ucapan-main" id="ucapan-main">
+        <div class="ucapan-bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+        <h3 class="ucapan-heading">
+          Selamat Hari Raya<br><strong>Idul Adha 1447 Hijriyah</strong>
+        </h3>
+        <p class="ucapan-body">
+          Semoga di hari yang penuh berkah ini, setiap langkah kita semakin dekat pada ridha-Nya. Semoga pengorbanan yang kita curahkan — dalam bentuk apapun — menjadi jembatan menuju kebaikan yang tak terduga.
+        </p>
+        <div class="ucapan-divider">
+          <span class="line"></span>
+          <span class="diamond"></span>
+          <span class="line"></span>
+        </div>
+        <p class="ucapan-closing">
+          "Dan bagi tiap-tiap umat telah Kami syariatkan ibadah kurban, supaya mereka menyebut nama Allah terhadap binatang ternak yang telah direzekikan Allah kepada mereka."
+          <br><span style="font-size:0.75em; opacity:0.6; font-family:'Inter',sans-serif; font-style:normal;">— QS. Al-Hajj: 34</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SHARE -->
+  <section class="share-section">
+    <div class="container">
+      <p class="share-text" data-reveal>Bagikan kebaikan ini kepada orang-orang yang kamu sayangi</p>
+      <div class="share-buttons" data-reveal>
+        <a class="share-btn" onclick="shareWhatsApp()">
+          <span class="iconify" data-icon="lucide:message-circle" style="font-size:1rem;"></span>
+          WhatsApp
+        </a>
+        <a class="share-btn" onclick="copyLink()">
+          <span class="iconify" data-icon="lucide:link" style="font-size:1rem;"></span>
+          Salin Tautan
+        </a>
+        <a class="share-btn" onclick="shareTwitter()">
+          <span class="iconify" data-icon="lucide:at-sign" style="font-size:1rem;"></span>
+          Twitter
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <p class="footer-doa">تَقَبَّلَ اللَّهُ مِنَّا وَمِنْكُمْ</p>
+      <p class="footer-note">Dibuat dengan ketulusan — Idul Adha 1447 H / 2026 M</p>
+    </div>
+  </footer>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // ===== LOADER =====
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.getElementById('loader').classList.add('hidden');
+        // Trigger hero animations
+        setTimeout(() => {
+          document.getElementById('hero-ornament').classList.add('visible');
+          document.getElementById('hero-arabic').classList.add('visible');
+          document.getElementById('hero-trans').classList.add('visible');
+          document.getElementById('hero-year').classList.add('visible');
+          document.getElementById('hero-title').classList.add('visible');
+          document.getElementById('hero-sub').classList.add('visible');
+        }, 300);
+      }, 2200);
+    });
+
+    // ===== SCROLL REVEAL =====
+    const revealEls = document.querySelectorAll('[data-reveal]');
+    const specialEls = [
+      { el: document.getElementById('crescent-art'), className: 'visible' },
+      { el: document.getElementById('pengorbanan-text'), className: 'visible' },
+      { el: document.getElementById('ucapan-main'), className: 'visible' },
+    ];
+
+    const observerOptions = { threshold: 0.15, rootMargin: '0px 0px -50px 0px' };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+
+    revealEls.forEach(el => observer.observe(el));
+    specialEls.forEach(({ el }) => { if (el) observer.observe(el); });
+
+    // ===== PARTIKEL KUN =====
+    const canvas = document.getElementById('particles-canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    let animFrame;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    class Particle {
+      constructor() {
+        this.reset();
+        this.y = Math.random() * canvas.height;
+      }
+      reset() {
+        this.x = Math.random() * canvas.width;
+        this.y = canvas.height + 10;
+        this.size = Math.random() * 2 + 0.5;
+        this.speedY = -(Math.random() * 0.4 + 0.1);
+        this.speedX = (Math.random() - 0.5) * 0.2;
+        this.opacity = Math.random() * 0.4 + 0.05;
+        this.fadeSpeed = Math.random() * 0.001 + 0.0005;
+        this.wobble = Math.random() * Math.PI * 2;
+        this.wobbleSpeed = Math.random() * 0.01 + 0.005;
+      }
+      update() {
+        this.wobble += this.wobbleSpeed;
+        this.x += this.speedX + Math.sin(this.wobble) * 0.15;
+        this.y += this.speedY;
+        this.opacity -= this.fadeSpeed;
+        if (this.opacity <= 0 || this.y < -10) this.reset();
+      }
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(212, 168, 67, ${this.opacity})`;
+        ctx.fill();
+      }
+    }
+
+    // Jumlah partikel disesuaikan ukuran layar
+    const particleCount = Math.min(50, Math.floor(window.innerWidth / 25));
+    for (let i = 0; i < particleCount; i++) {
+      particles.push(new Particle());
+    }
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach(p => { p.update(); p.draw(); });
+      animFrame = requestAnimationFrame(animateParticles);
+    }
+    animateParticles();
+
+    // Hentikan animasi partikel jika tab tidak aktif
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        cancelAnimationFrame(animFrame);
+      } else {
+        animateParticles();
+      }
+    });
+
+    // ===== TOAST =====
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2500);
+    }
+
+    // ===== SHARE FUNCTIONS =====
+    function shareWhatsApp() {
+      const text = encodeURIComponent('Taqabbalallahu minna wa minkum 🌙 Selamat Hari Raya Idul Adha 1447 H');
+      window.open(`https://wa.me/?text=${text}`, '_blank');
+    }
+
+    function copyLink() {
+      navigator.clipboard.writeText(window.location.href).then(() => {
+        showToast('Tautan berhasil disalin!');
+      }).catch(() => {
+        showToast('Gagal menyalin tautan');
+      });
+    }
+  </script>
+</body>
+</html>
