@@ -340,7 +340,7 @@
       font-weight: 300;
     }
 
-    /* ===== PENGORBANAN SECTION (FULL WIDTH) ===== */
+    /* ===== PENGORBANAN SECTION ===== */
     .pengorbanan-section {
       padding: 5rem 0;
       background: var(--emerald-dark);
@@ -762,10 +762,6 @@
           <span class="iconify" data-icon="lucide:link" style="font-size:1rem;"></span>
           Salin Tautan
         </a>
-        <a class="share-btn" onclick="shareTwitter()">
-          <span class="iconify" data-icon="lucide:at-sign" style="font-size:1rem;"></span>
-          Twitter
-        </a>
       </div>
     </div>
   </section>
@@ -786,7 +782,6 @@
     window.addEventListener('load', () => {
       setTimeout(() => {
         document.getElementById('loader').classList.add('hidden');
-        // Trigger hero animations
         setTimeout(() => {
           document.getElementById('hero-ornament').classList.add('visible');
           document.getElementById('hero-arabic').classList.add('visible');
@@ -864,7 +859,6 @@
       }
     }
 
-    // Jumlah partikel disesuaikan ukuran layar
     const particleCount = Math.min(50, Math.floor(window.innerWidth / 25));
     for (let i = 0; i < particleCount; i++) {
       particles.push(new Particle());
@@ -877,7 +871,6 @@
     }
     animateParticles();
 
-    // Hentikan animasi partikel jika tab tidak aktif
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) {
         cancelAnimationFrame(animFrame);
@@ -895,16 +888,31 @@
     }
 
     // ===== SHARE FUNCTIONS =====
+    const SITE_URL = 'https://mochirorrr.github.io/Idul-adha/';
+
     function shareWhatsApp() {
-      const text = encodeURIComponent('Taqabbalallahu minna wa minkum 🌙 Selamat Hari Raya Idul Adha 1447 H');
-      window.open(`https://wa.me/?text=${text}`, '_blank');
+      const text = encodeURIComponent('Taqabbalallahu minna wa minkum 🌙 Selamat Hari Raya Idul Adha 1447 H\n\n' + SITE_URL);
+      window.open('https://wa.me/?text=' + text, '_blank');
     }
 
     function copyLink() {
-      navigator.clipboard.writeText(window.location.href).then(() => {
+      navigator.clipboard.writeText(SITE_URL).then(() => {
         showToast('Tautan berhasil disalin!');
       }).catch(() => {
-        showToast('Gagal menyalin tautan');
+        // Fallback buat browser yang gak support clipboard API
+        const ta = document.createElement('textarea');
+        ta.value = SITE_URL;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('Tautan berhasil disalin!');
+        } catch (e) {
+          showToast('Gagal menyalin tautan');
+        }
+        document.body.removeChild(ta);
       });
     }
   </script>
